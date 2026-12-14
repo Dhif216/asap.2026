@@ -50,7 +50,7 @@ javac --add-modules jdk.httpserver -d backend\target\classes backend\src\main\ja
 java --add-modules jdk.httpserver -cp backend\target\classes fi.asapautohuolto.api.Application
 ```
 
-The health endpoint is `GET http://localhost:8080/api/health`. Quote requests can still be prepared for WhatsApp or email; service-booking links open the external booking site. Neither flow submits data to this starter API.
+The health endpoint is `GET http://localhost:8080/api/health`. Booking and quote-request links open the external booking site; neither flow submits data to this starter API.
 
 ## GitHub
 
