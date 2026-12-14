@@ -413,7 +413,97 @@
     </div>
   </div>
 
-  <!-- FAQ -->
+  <!-- ===== VAHINKOKORJAUKSET START (self-contained HTML, CSS and FI/EN/SV i18n; remove everything between START and END, or revert this commit, to delete the section) ===== -->
+<section class="block vahinko" id="vahinkokorjaukset" aria-labelledby="vahinko-title">
+  <style>
+    .vahinko{background:#f7f5ef;color:#101214}
+    .vahinko-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+    .vahinko-badge{display:inline-block;background:#101214;color:#ffd400;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;padding:7px 12px;border-radius:999px}
+    .vahinko-title{color:#f5c400;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;font-weight:900;margin:18px 0 16px;text-wrap:balance}
+    .vahinko-lead{color:#101214;font-size:clamp(1.08rem,2vw,1.35rem);line-height:1.45;font-weight:700;margin:0 0 28px;max-width:34rem}
+    .vahinko-cta{text-decoration:none}
+    .vahinko-card{background:#ffffff;border:2px solid #101214;border-radius:20px;padding:clamp(22px,3.5vw,36px);box-shadow:10px 10px 0 #ffd400}
+    .vahinko-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+    .vahinko-list li{position:relative;color:#101214;font-size:1.05rem;line-height:1.45;font-weight:600;padding-left:42px}
+    .vahinko-list li::before{content:"✓";position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:#ffd400;color:#101214;display:grid;place-items:center;font-weight:900}
+    @media (max-width:860px){.vahinko-grid{grid-template-columns:1fr}.vahinko-card{box-shadow:6px 6px 0 #ffd400}}
+  </style>
+  <div class="wrap vahinko-grid">
+    <div>
+      <span class="vahinko-badge">Cabas</span>
+      <h2 class="vahinko-title" id="vahinko-title" data-vahinko="title">Vahinkokorjaukset vakuutusyhtiöiden kanssa</h2>
+      <p class="vahinko-lead" data-vahinko="lead">Kolarikorjaukset ja vauriokorjaukset Cabas-järjestelmän kautta</p>
+      <a class="btn btn-yellow vahinko-cta" href="https://varaa.verstaani.app/asap-autohuolto-oy/" target="_blank" rel="noopener" data-vahinko="cta">Pyydä vahinkotarkastus</a>
+    </div>
+    <div class="vahinko-card">
+      <ul class="vahinko-list">
+        <li data-vahinko="item1">Vahinkotarkastus ja vaurioiden kartoitus</li>
+        <li data-vahinko="item2">Kustannusarviot Cabas-järjestelmällä</li>
+        <li data-vahinko="item3">Yhteydenpito vakuutusyhtiöihin</li>
+        <li data-vahinko="item4">Peltikorjaukset ja maalaustyöt</li>
+        <li data-vahinko="item5">Laadukas ja valmistajan ohjeiden mukainen korjaus</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var texts = {
+        fi: {
+          title: "Vahinkokorjaukset vakuutusyhtiöiden kanssa",
+          lead: "Kolarikorjaukset ja vauriokorjaukset Cabas-järjestelmän kautta",
+          cta: "Pyydä vahinkotarkastus",
+          item1: "Vahinkotarkastus ja vaurioiden kartoitus",
+          item2: "Kustannusarviot Cabas-järjestelmällä",
+          item3: "Yhteydenpito vakuutusyhtiöihin",
+          item4: "Peltikorjaukset ja maalaustyöt",
+          item5: "Laadukas ja valmistajan ohjeiden mukainen korjaus"
+        },
+        en: {
+          title: "Damage repairs with insurance companies",
+          lead: "Collision and damage repairs through the Cabas system",
+          cta: "Request a damage inspection",
+          item1: "Damage inspection and assessment of the damage",
+          item2: "Cost estimates with the Cabas system",
+          item3: "Liaising with insurance companies",
+          item4: "Bodywork repairs and painting",
+          item5: "High-quality repairs carried out in accordance with the manufacturer's instructions"
+        },
+        sv: {
+          title: "Skadereparationer med försäkringsbolag",
+          lead: "Krock- och skadereparationer via Cabas-systemet",
+          cta: "Begär en skadebesiktning",
+          item1: "Skadebesiktning och kartläggning av skadorna",
+          item2: "Kostnadsuppskattningar med Cabas-systemet",
+          item3: "Kontakt med försäkringsbolagen",
+          item4: "Plåtreparationer och lackeringsarbeten",
+          item5: "Högkvalitativ reparation enligt tillverkarens anvisningar"
+        }
+      };
+      function apply(lang) {
+        var dict = texts[lang] || texts.fi;
+        document.querySelectorAll("[data-vahinko]").forEach(function (el) {
+          var key = el.getAttribute("data-vahinko");
+          if (dict[key]) { el.textContent = dict[key]; }
+        });
+      }
+      function current() {
+        var lang = document.documentElement.lang;
+        if (texts[lang]) { return lang; }
+        var nav = (navigator.language || "fi").slice(0, 2);
+        return texts[nav] ? nav : "fi";
+      }
+      var requested = new URLSearchParams(window.location.search).get("lang");
+      apply(texts[requested] ? requested : current());
+      new MutationObserver(function () { apply(current()); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      document.querySelectorAll("[data-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () { apply(btn.getAttribute("data-lang")); });
+      });
+    })();
+  </script>
+</section>
+<!-- ===== VAHINKOKORJAUKSET END ===== -->
+
+<!-- FAQ -->
   <section class="block">
     <div class="wrap">
       <div class="sec-head">
