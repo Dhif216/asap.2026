@@ -1,0 +1,15 @@
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Java
+backend/target/
+*.class
+
+# Editors and operating systems
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
