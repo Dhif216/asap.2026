@@ -449,7 +449,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
     .book-actions{grid-template-columns:1fr}
     .plate-row{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr 1fr}
-    .brand-row{font-size:1rem}.brand-row span{padding-right:18px}
+    .brand-row{font-size:1rem}.brand-row span{padding:8px 16px}
   }
 
   /* two separate forms: quote vs booking */
