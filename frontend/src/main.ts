@@ -10,8 +10,8 @@
   /* ================= translations ================= */
   var I18N = {
   fi: {
-    title: "ASAP Autohuolto — Mekonomen Autohuolto Herttoniemi, Helsinki",
-    meta: "ASAP Autohuolto — Mekonomen Autohuolto Herttoniemessä, Helsingissä. Huollot ja korjaukset kaikille merkeille, 3 vuoden takuu varaosille, tehdastakuu säilyy. Sahaajankatu 39, 00880 Helsinki.",
+    title: "ASAP Autohuolto | Mekonomen-autokorjaamo Herttoniemi Helsinki",
+    meta: "ASAP Autohuolto on Mekonomen-autokorjaamo Herttoniemessä, Helsingissä. Autohuollot ja korjaukset kaikille merkeille. Sahaajankatu 39. Varaa aika tai pyydä tarjous.",
     kmLocale: "fi-FI",
     status: { open:"Auki nyt — suljemme klo 17.00", closing:"Sulkeutuu tunnin päästä — suljemme klo 17.00", later:"Suljettu — avaamme tänään klo 8.00", next:"Suljettu — avaamme seuraavana arkipäivänä klo 8.00", topOpen:"Auki nyt · Ma–Pe 8.00–17.00 · Herttoniemi, Helsinki", topClosing:"Sulkeutuu tunnin päästä · Ma–Pe 8.00–17.00 · Herttoniemi, Helsinki", topClosed:"Suljettu · Ma–Pe 8.00–17.00 · Herttoniemi, Helsinki", today:"tänään" },
     resultTitle: "Huoltopyyntö",
@@ -118,8 +118,8 @@
     }
   },
   en: {
-    title: "ASAP Autohuolto — Mekonomen Car Service Herttoniemi, Helsinki",
-    meta: "ASAP Autohuolto — a Mekonomen workshop in Herttoniemi, Helsinki. Servicing and repairs for all makes, 3-year warranty on parts, factory warranty stays valid. Sahaajankatu 39, 00880 Helsinki.",
+    title: "ASAP Autohuolto | Mekonomen Car Repair Herttoniemi Helsinki",
+    meta: "ASAP Autohuolto is a Mekonomen car repair shop in Herttoniemi, Helsinki. Service and repairs for all makes at Sahaajankatu 39. Book online or request a quote.",
     kmLocale: "en-GB",
     status: { open:"Open now — we close at 17.00", closing:"Closing in one hour — we close at 17.00", later:"Closed — we open today at 8.00", next:"Closed — we open at 8.00 on the next working day", topOpen:"Open now · Mon–Fri 8.00–17.00 · Herttoniemi, Helsinki", topClosing:"Closing in one hour · Mon–Fri 8.00–17.00 · Herttoniemi, Helsinki", topClosed:"Closed · Mon–Fri 8.00–17.00 · Herttoniemi, Helsinki", today:"today" },
     resultTitle: "Service request",
@@ -226,8 +226,8 @@
     }
   },
   sv: {
-    title: "ASAP Autohuolto — Mekonomen Bilservice Hertonäs, Helsingfors",
-    meta: "ASAP Autohuolto — en Mekonomen-verkstad i Hertonäs, Helsingfors. Service och reparationer för alla märken, 3 års garanti på reservdelar, fabriksgarantin gäller. Sahaajankatu 39, 00880 Helsingfors.",
+    title: "ASAP Autohuolto | Mekonomen bilverkstad Hertonäs Helsingfors",
+    meta: "ASAP Autohuolto är en Mekonomen-verkstad i Hertonäs, Helsingfors. Service och reparationer för alla bilmärken på Sahaajankatu 39. Boka online eller begär offert.",
     kmLocale: "sv-SE",
     status: { open:"Öppet nu — vi stänger kl. 17.00", closing:"Stänger om en timme — vi stänger kl. 17.00", later:"Stängt — vi öppnar i dag kl. 8.00", next:"Stängt — vi öppnar kl. 8.00 nästa vardag", topOpen:"Öppet nu · Mån–Fre 8.00–17.00 · Hertonäs, Helsingfors", topClosing:"Stänger om en timme · Mån–Fre 8.00–17.00 · Hertonäs, Helsingfors", topClosed:"Stängt · Mån–Fre 8.00–17.00 · Hertonäs, Helsingfors", today:"i dag" },
     resultTitle: "Serviceförfrågan",
@@ -404,8 +404,26 @@
     var L=I18N[lang];
     document.documentElement.lang=lang;
     document.title=L.title;
-    var md=document.querySelector('meta[name="description"]');
-    if(md) md.setAttribute("content", L.meta);
+    function setMeta(selector: string, value: string){
+      var meta=document.querySelector(selector);
+      if(meta instanceof HTMLMetaElement) meta.content=value;
+    }
+    setMeta('meta[name="description"]',L.meta);
+    setMeta('meta[property="og:title"]',L.title);
+    setMeta('meta[property="og:description"]',L.meta);
+    setMeta('meta[name="twitter:title"]',L.title);
+    setMeta('meta[name="twitter:description"]',L.meta);
+    setMeta('meta[property="og:image:alt"]',L.dict["alt.workshop"]);
+    setMeta('meta[name="twitter:image:alt"]',L.dict["alt.workshop"]);
+    setMeta('meta[property="og:locale"]',lang==="fi"?"fi_FI":lang==="en"?"en_GB":"sv_SE");
+    var localizedUrl=new URL("https://dhif216.github.io/asap.2026/");
+    localizedUrl.searchParams.set("lang",lang);
+    var canonical=document.querySelector('link[rel="canonical"]');
+    if(canonical instanceof HTMLLinkElement) canonical.href=localizedUrl.href;
+    setMeta('meta[property="og:url"]',localizedUrl.href);
+    var browserUrl=new URL(window.location.href);
+    browserUrl.searchParams.set("lang",lang);
+    window.history.replaceState(null,"",browserUrl);
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var v=L.dict[el.getAttribute("data-i18n")];
       if(v!=null) el.innerHTML=v;
@@ -598,5 +616,6 @@
 
   /* ---------- initial language (browser hint, Finnish default) ---------- */
   var navLang=(navigator.language||"fi").toLowerCase();
-  applyLang(navLang.indexOf("en")===0 ? "en" : navLang.indexOf("sv")===0 ? "sv" : "fi");
+  var requestedLang=new URLSearchParams(window.location.search).get("lang");
+  applyLang(requestedLang==="fi"||requestedLang==="en"||requestedLang==="sv" ? requestedLang : navLang.indexOf("en")===0 ? "en" : navLang.indexOf("sv")===0 ? "sv" : "fi");
 })();

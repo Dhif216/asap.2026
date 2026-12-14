@@ -40,6 +40,8 @@ The frontend is configured for the `asap.2026` project site and is deployed auto
 
 In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The first deployment runs after pushing to `main`.
 
+The sitemap at `https://dhif216.github.io/asap.2026/sitemap.xml` lists Finnish, English, and Swedish language URLs with `hreflang` alternates. Submit it in Google Search Console after the site is deployed.
+
 ## Java API
 
 Requires JDK 17 or newer. The starter API listens on port 8080 by default; set `PORT` to change it.
