@@ -229,7 +229,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* brands */
   .brands{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden}
   .brands p{text-align:center;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-  .brand-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font-family:"Roboto Slab",serif;font-weight:700;font-size:1.12rem;color:var(--muted)}
+  .brand-row{display:flex;flex-wrap:nowrap;width:max-content;animation:brand-marquee 30s linear infinite;font-family:"Roboto Slab",serif;font-weight:700;font-size:1.12rem;color:var(--muted)} .brand-row span{white-space:nowrap;padding-right:30px} .brand-row:hover{animation-play-state:paused} @keyframes brand-marquee{to{transform:translateX(-50%)}} @media (prefers-reduced-motion:reduce){.brand-row{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.brand-row span[aria-hidden="true"]{display:none}}
   /* faq */
   .faq{max-width:820px}
   .faq details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:11px}
@@ -449,7 +449,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
     .book-actions{grid-template-columns:1fr}
     .plate-row{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr 1fr}
-    .brand-row{gap:8px 18px;font-size:1rem}
+    .brand-row{font-size:1rem}.brand-row span{padding-right:18px}
   }
 
   /* two separate forms: quote vs booking */
