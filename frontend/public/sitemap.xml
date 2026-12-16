@@ -2,24 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://dhif216.github.io/asap.2026/?lang=fi</loc>
-    <xhtml:link rel="alternate" hreflang="fi" href="https://dhif216.github.io/asap.2026/?lang=fi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://dhif216.github.io/asap.2026/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="sv" href="https://dhif216.github.io/asap.2026/?lang=sv" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhif216.github.io/asap.2026/" />
+    <loc>https://asapautohuolto.fi/?lang=fi</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://asapautohuolto.fi/?lang=fi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asapautohuolto.fi/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://asapautohuolto.fi/?lang=sv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asapautohuolto.fi/" />
   </url>
   <url>
-    <loc>https://dhif216.github.io/asap.2026/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fi" href="https://dhif216.github.io/asap.2026/?lang=fi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://dhif216.github.io/asap.2026/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="sv" href="https://dhif216.github.io/asap.2026/?lang=sv" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhif216.github.io/asap.2026/" />
+    <loc>https://asapautohuolto.fi/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://asapautohuolto.fi/?lang=fi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asapautohuolto.fi/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://asapautohuolto.fi/?lang=sv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asapautohuolto.fi/" />
   </url>
   <url>
-    <loc>https://dhif216.github.io/asap.2026/?lang=sv</loc>
-    <xhtml:link rel="alternate" hreflang="fi" href="https://dhif216.github.io/asap.2026/?lang=fi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://dhif216.github.io/asap.2026/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="sv" href="https://dhif216.github.io/asap.2026/?lang=sv" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dhif216.github.io/asap.2026/" />
+    <loc>https://asapautohuolto.fi/?lang=sv</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://asapautohuolto.fi/?lang=fi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asapautohuolto.fi/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://asapautohuolto.fi/?lang=sv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asapautohuolto.fi/" />
   </url>
 </urlset>
